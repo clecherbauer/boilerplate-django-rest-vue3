@@ -11,10 +11,6 @@ Execute this after cloning the Project
     ./dev.sh init
     docker-compose up
 
-    python manage.py import_all
-    python manage.py generate_all
-    python manage.py idp_sync_users
-
 ### Update Containers and Dependencies (mostly needed after Branch-switching)
     docker-compose build
     ./dev.sh update
