@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+echo "Checking Code Style"
+
+sleep 2
+
+echo "frontend"
+(cd frontend || echo "Error" exit; docker-compose -f ../docker-alias.yml run -T --rm -w /app/frontend node npx vue-cli-service lint --no-fix)
+
+sleep 1
+
+echo "api"
+docker-compose -f docker-alias.yml run -T --rm -w /app/ python flake8 --config=tox.ini api
+
+echo "no errors found."

@@ -1,0 +1,6 @@
+.gitignore
+README.md
+**/.pydeps
+**/.git
+static/.webassets-cache
+media

@@ -1,0 +1,19 @@
+#!/bin/bash
+docker-alias run-alias python << END
+
+import re
+import sys
+
+path = "$1"
+file = open(path, 'r')
+message = file.readline()
+
+pattern = r"^\[\w+-\d+\] "
+
+pattern = re.compile(pattern)
+
+if not pattern.match(message):
+    print("Bad commit message. Example: [PROJ-123] commit message")
+    exit(1)
+exit(0)
+END

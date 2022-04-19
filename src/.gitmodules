@@ -1,0 +1,3 @@
+[submodule ".devops/bashops"]
+	path = .devops/bashops
+	url = git@gitlab.com:clecherbauer/tools/bashops.git
