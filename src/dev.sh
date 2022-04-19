@@ -13,6 +13,7 @@ function update_pre_hook() {
 }
 
 function init_pre_hook() {
+  configureGit
   git submodule update --init
 }
 
