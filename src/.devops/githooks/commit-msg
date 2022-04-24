@@ -1,5 +1,5 @@
-#!/bin/bash
-docker-alias run-alias python << END
+#!/usr/bin/env bash
+python << END
 
 import re
 import sys

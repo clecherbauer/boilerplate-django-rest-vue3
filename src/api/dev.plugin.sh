@@ -13,5 +13,5 @@ function init() {
 
 function update() {
   cleanup
-  docker-compose -f ../docker-alias.yml run -T --rm -w /app/api python pip3 install --target ".pydeps" --upgrade -r requirements.txt
+  pip3 install --target ".pydeps" --upgrade -r requirements.txt
 }

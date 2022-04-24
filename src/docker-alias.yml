@@ -1,39 +1,35 @@
-version: '3.3'
-volumes:
-  alias_bindfs_mapped_data:
-    driver: lebokus/bindfs:latest
-    driver_opts:
-      map: ${LOCAL_UID}/0:@${LOCAL_UID}/@0
-      sourcePath: ${PROJECT_ROOT_PATH}
-    labels:
-      - com.docker-alias=true
-services:
-  node:
-    build:
-      context: .
-      dockerfile: .devops/docker/alias/node/Dockerfile
-    env_file: .env
-    environment:
-      - SSH_AUTH_SOCK=/ssh-auth.sock
-    labels:
-      - com.docker-alias.name=[node, npm, npx, vue]
-    pid: host
-    tty: true
-    volumes:
-      - alias_bindfs_mapped_data:/app
-      - $SSH_AUTH_SOCK:/ssh-auth.sock
-    working_dir: /app
-
+containers:
   python:
     build:
       context: .
       dockerfile: .devops/docker/alias/python/Dockerfile
-    entrypoint: /usr/local/bin/entrypoint.sh
-    env_file: .env
-    labels:
-      - com.docker-alias.name=[python, pip3, flake8, autopep8, prospector, prospector-html]
-    pid: host
     volumes:
-      - alias_bindfs_mapped_data:/app
+      - bindfs:$DEFAULT_WORKING_DIR
       - $SSH_AUTH_SOCK:/ssh-auth.sock
-    working_dir: /app
+    commands:
+      - python
+      - pip3
+      - flake8
+      - autopep8
+      - prospector
+      - prospector-html
+    env_file: .env
+    entrypoint: /usr/local/bin/entrypoint.sh
+    user: $UID
+
+  node:
+    build:
+      context: .
+      dockerfile: .devops/docker/alias/node/Dockerfile
+    volumes:
+      - bindfs:$DEFAULT_WORKING_DIR
+      - $SSH_AUTH_SOCK:/ssh-auth.sock
+    commands:
+      - node
+      - npm
+      - npx
+      - vue
+    env_file: .env
+    environment:
+      - SSH_AUTH_SOCK=/ssh-auth.sock
+    user: $UID

@@ -1,5 +1,7 @@
-#!/bin/bash
-if [ ! -d ".devops/bashops" ]; then
+#!/usr/bin/env bash
+set -e
+
+if [ ! -f ".devops/bashops/dev.main.sh" ]; then
   git submodule update --init
 fi
 source .devops/bashops/dev.main.sh
@@ -9,12 +11,15 @@ function configureGit() {
 }
 
 function update_pre_hook() {
+  direnv allow . && eval "$(direnv hook bash)"
   configureGit
 }
 
 function init_pre_hook() {
-  configureGit
   git submodule update --init
+  direnv allow . && eval "$(direnv hook bash)"
+  docker-alias add
+  configureGit
 }
 
 run "$@"

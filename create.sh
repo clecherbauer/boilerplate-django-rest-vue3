@@ -1,6 +1,7 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -e
 
-BASHOPS_VERSION="1.2.0"
+BASHOPS_VERSION="1.3.1"
 
 for ARGUMENT in "$@"
 do
@@ -44,8 +45,6 @@ grep -rl "#x#PROJECT_NAME#x#" $project_path | xargs sed -i "s/#x#PROJECT_NAME#x#
 
 cd "$project_path" || exit 1
 git init
-git submodule add git@gitlab.com:clecherbauer/tools/bashops.git .devops/bashops
-cd .devops/bashops || exit 1
-git checkout "$BASHOPS_VERSION" -b "$BASHOPS_VERSION"
+git submodule add -b "$BASHOPS_VERSION" https://gitlab.com/clecherbauer/tools/bashops.git .devops/bashops
 
 echo "Success: You new project was created at $project_path."

@@ -1,12 +1,14 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # shellcheck disable=SC1091
 # shellcheck disable=SC1090
 # shellcheck disable=SC2001
-
 set -e
 
 source "$(dirname "$(readlink -f "$0")")/../../bashops/functions.sh"
-source "$(dirname "$(readlink -f "$0")")/../../bashops.sh"
+BASHOPS_OVERWRITE="$(dirname "$(readlink -f "$0")")/../../bashops.sh"
+if [ -f $BASHOPS_OVERWRITE ]; then
+  source $BASHOPS_OVERWRITE
+fi
 
 NGINX_CONFIG_FILE="/etc/nginx/nginx.conf"
 NGINX_VHOST_CONFIG_FILE="/etc/nginx/conf.d/default.conf"

@@ -1,13 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # shellcheck disable=SC1091
 # shellcheck disable=SC1090
 # shellcheck disable=SC2001
 # shellcheck disable=SC2038
-
 set -e
 
 source "$(dirname "$(readlink -f "$0")")/../../bashops/functions.sh"
-source "$(dirname "$(readlink -f "$0")")/../../bashops.sh"
+BASHOPS_OVERWRITE="$(dirname "$(readlink -f "$0")")/../../bashops.sh"
+if [ -f $BASHOPS_OVERWRITE ]; then
+  source $BASHOPS_OVERWRITE
+fi
 
 SOURCE_ROOT="/var/source"
 WEB_ROOT="/app"

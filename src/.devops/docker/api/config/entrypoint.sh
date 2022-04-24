@@ -1,7 +1,8 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # shellcheck disable=SC2044
 # shellcheck disable=SC2069
 set -e
+
 export PATH=$PATH:/app/api/.pydeps/bin
 
 function waitForMysql () {
