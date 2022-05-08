@@ -4,8 +4,7 @@ containers:
       context: .
       dockerfile: .devops/docker/alias/python/Dockerfile
     volumes:
-      - bindfs:$DEFAULT_WORKING_DIR
-      - $SSH_AUTH_SOCK:/ssh-auth.sock
+      - $YAML_LOCATION_DIR:$DEFAULT_WORKING_DIR
     commands:
       - python
       - pip3
@@ -15,21 +14,18 @@ containers:
       - prospector-html
     env_file: .env
     entrypoint: /usr/local/bin/entrypoint.sh
-    user: $UID
+    user: "$UID"
 
   node:
     build:
       context: .
       dockerfile: .devops/docker/alias/node/Dockerfile
     volumes:
-      - bindfs:$DEFAULT_WORKING_DIR
-      - $SSH_AUTH_SOCK:/ssh-auth.sock
+      - $YAML_LOCATION_DIR:$DEFAULT_WORKING_DIR
     commands:
       - node
       - npm
       - npx
       - vue
     env_file: .env
-    environment:
-      - SSH_AUTH_SOCK=/ssh-auth.sock
-    user: $UID
+    user: "$UID"

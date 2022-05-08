@@ -17,7 +17,7 @@ mkdir -p "$WEB_ROOT"
 cp "$SOURCE_ROOT/.devops/docker/api/config/entrypoint.sh" /usr/local/bin
 cp "$SOURCE_ROOT/api/manage.py" "$WEB_ROOT"
 
-if !isLocalDevInstance; then
+if ! isLocalDevInstance; then
     echo 'test'
     cp -r "$SOURCE_ROOT/api" "$WEB_ROOT"
     mkdir -p "$WEB_ROOT/api/media/tmp"
